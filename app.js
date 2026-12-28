@@ -180,6 +180,29 @@
     }
   }
 
+  /* ---------- 下载配图 ---------- */
+
+  function photoExt(src) {
+    var m = /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.exec(src || '');
+    return m ? m[1].toLowerCase() : 'jpg';
+  }
+
+  function downloadPhotos(post) {
+    var photos = getPhotos(post);
+    if (!photos.length) return;
+    var dish = (typeof post.dish === 'string' && post.dish.trim()) || '配图';
+    photos.forEach(function (ph, i) {
+      var a = document.createElement('a');
+      a.href = ph.src;
+      a.download = dish + '-' + (i + 1) + '.' + photoExt(ph.src);
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+    toast(photos.length > 1 ? '开始下载 ' + photos.length + ' 张图片' : '开始下载图片');
+  }
+
   /* ---------- 正文风格备选 ---------- */
 
   function getBodies(post) {
@@ -445,6 +468,13 @@
         onclick: function () { copyText(buildCopyText(post), '全文已复制'); }
       }, '复制全文'));
     }
+    if (photos.length) {
+      actions.push(el('button', {
+        class: 'btn',
+        type: 'button',
+        onclick: function () { downloadPhotos(post); }
+      }, '下载图片'));
+    }
     actions.push(el('span', { class: 'spacer' }));
     actions.push(el('button', {
       class: 'btn btn-primary',
@@ -471,6 +501,7 @@
   function renderPublishedCard(post, publishedAt) {
     var titles = strArray(post.titles);
     var tags = strArray(post.tags);
+    var photos = getPhotos(post);
     var stats = post.stats && typeof post.stats === 'object' ? post.stats : null;
     var review = typeof post.review === 'string' ? post.review.trim() : '';
 
@@ -517,6 +548,13 @@
       }, '撤回到待发'),
       el('span', { class: 'spacer' })
     ];
+    if (photos.length) {
+      actions.push(el('button', {
+        class: 'btn',
+        type: 'button',
+        onclick: function () { downloadPhotos(post); }
+      }, '下载图片'));
+    }
     if (titles.length || getBodies(post).length || tags.length) {
       actions.push(el('button', {
         class: 'btn',
