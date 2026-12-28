@@ -278,16 +278,30 @@
         alt: ph.tip || ('配图 ' + (i + 1)),
         loading: i === 0 ? 'eager' : 'lazy'
       });
-      var shot = el('button', {
+      /* 不用 <button> 包裹图片：iOS/安卓在按钮内长按图片不会弹出「保存图片」，改用 div + role=button */
+      var failed = false;
+      var shot = el('div', {
         class: 'shot',
-        type: 'button',
-        'aria-label': (i === 0 ? '封面图：' : '第 ' + (i + 1) + ' 张：') + (ph.tip || '查看大图'),
-        onclick: function () { openLightbox(ph); }
+        role: 'button',
+        tabindex: '0',
+        'aria-label': (i === 0 ? '封面图：' : '第 ' + (i + 1) + ' 张：') + (ph.tip || '查看大图')
       }, img, i === 0 ? el('span', { class: 'shot-cover', text: '封面' }) : null);
+      shot.addEventListener('click', function () {
+        if (!failed) openLightbox(ph);
+      });
+      shot.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          if (!failed) openLightbox(ph);
+        }
+      });
       img.addEventListener('error', function () {
+        failed = true;
         shot.classList.add('shot-fail');
         shot.textContent = '图片未找到';
-        shot.disabled = true;
+        shot.removeAttribute('role');
+        shot.removeAttribute('tabindex');
+        shot.setAttribute('aria-disabled', 'true');
       });
       return shot;
     }));
