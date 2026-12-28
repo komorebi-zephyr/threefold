@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f3ec">
+  <title>今天开始学干饭</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <div id="gate" class="gate">
+    <form class="gate-card" id="gateForm" autocomplete="off">
+      <span class="gate-mark" aria-hidden="true">🍳</span>
+      <h2 class="gate-title">今天开始学干饭</h2>
+      <p class="gate-sub">输入密码查看发布台</p>
+      <input class="gate-input" id="gateInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="密码" aria-label="密码">
+      <p class="gate-err" id="gateErr" role="alert"></p>
+      <button class="gate-ok" type="submit">确定</button>
+    </form>
+    <noscript><p class="gate-note">需要开启 JavaScript 才能输入密码查看</p></noscript>
+  </div>
+
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🍳</span>
+        <div>
+          <h1 id="accountName">今天开始学干饭</h1>
+          <p id="accountIntro">事已至此，先干饭吧～</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="页面切换">
+        <button class="tab" type="button" role="tab" data-tab="draft">待发<em id="count-draft">0</em></button>
+        <button class="tab" type="button" role="tab" data-tab="published">已发<em id="count-published">0</em></button>
+        <button class="tab" type="button" role="tab" data-tab="dishes">菜品库<em id="count-dishes">0</em></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view" class="view"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

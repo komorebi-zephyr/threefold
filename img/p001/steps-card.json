@@ -1,0 +1,9 @@
+{
+  "prefix": "3",
+  "steps": [
+    { "caption": "番茄划十字，烫皮后切块", "img": "img/p001/src/st1.jpg", "pos": "50% 18%" },
+    { "caption": "热油下锅，蛋液半凝固就盛出", "img": "img/p001/src/st2.jpg", "pos": "50% 58%" },
+    { "caption": "番茄炒出沙，加番茄酱和蚝油", "img": "img/p001/src/st3.jpg", "pos": "50% 50%" },
+    { "caption": "倒回鸡蛋翻匀，裹满汤汁出锅", "img": "img/p001/src/st4.jpg", "pos": "50% 55%" }
+  ]
+}
