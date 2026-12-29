@@ -1,0 +1,22 @@
+{
+  "prefix": "2",
+  "dishEmoji": "🍗",
+  "dish": "蒜香鸡中翅",
+  "items": [
+    {
+      "name": "食材拼盘",
+      "img": "img/p002/src/ing1.jpg",
+      "pos": "50% 50%"
+    },
+    {
+      "name": "料汁",
+      "img": "img/p002/src/ing2.jpg",
+      "pos": "50% 50%"
+    }
+  ],
+  "seasoning": "蒜末 · 小米辣 · 盐焗鸡粉",
+  "note": "",
+  "dots": 5,
+  "dotOn": 1,
+  "portion": "蒜香 · 微辣"
+}

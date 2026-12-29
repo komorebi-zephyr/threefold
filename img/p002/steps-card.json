@@ -1,0 +1,11 @@
+{
+  "prefix": "3",
+  "steps": [
+    { "caption": "鸡翅冷水下锅，焯水去腥", "img": "img/p002/src/st1.jpg", "pos": "50% 50%" },
+    { "caption": "捞出沥干，下锅小火煎香", "img": "img/p002/src/st2.jpg", "pos": "50% 50%" },
+    { "caption": "蒜末下锅炒香，鸡翅扒一边", "img": "img/p002/src/st3.jpg", "pos": "50% 50%" },
+    { "caption": "淋入调好的料汁", "img": "img/p002/src/st4.jpg", "pos": "50% 50%" },
+    { "caption": "撒入小米辣，翻炒出香", "img": "img/p002/src/st5.jpg", "pos": "50% 50%" },
+    { "caption": "大火收汁，翻匀就能出锅", "img": "img/p002/src/st6.jpg", "pos": "50% 50%" }
+  ]
+}
