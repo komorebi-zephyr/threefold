@@ -410,22 +410,32 @@ button {
   border-radius: 999px;
 }
 
-/* 图集（待发卡片顶部） */
+/* 图集（待发卡片顶部）：一次只展示一张，左右滑动或点箭头/圆点切换 */
+.gallery-wrap {
+  max-width: 340px;
+  margin-bottom: 14px;
+}
+
+.gallery-stage {
+  position: relative;
+}
+
 .gallery {
   display: flex;
-  gap: 10px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--inset);
 }
 
 .gallery::-webkit-scrollbar { display: none; }
 
 .shot {
   position: relative;
-  flex: 0 0 min(62%, 300px);
+  flex: 0 0 100%;
+  width: 100%;
   aspect-ratio: 3 / 4;
   padding: 0;
   border: 1px solid var(--line);
@@ -433,6 +443,7 @@ button {
   overflow: hidden;
   background: var(--inset);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
 }
@@ -477,6 +488,67 @@ button {
   font-size: 12px;
   cursor: default;
 }
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(56, 41, 31, .55);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .15s, background .15s;
+}
+
+.gallery-arrow:hover { background: rgba(56, 41, 31, .75); }
+.gallery-arrow:disabled { opacity: 0; pointer-events: none; }
+.gallery-arrow.prev { left: 8px; }
+.gallery-arrow.next { right: 8px; }
+
+.gallery-count {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.gallery-dot {
+  box-sizing: content-box;
+  width: 6px;
+  height: 6px;
+  padding: 6px 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  background-clip: content-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: width .2s, background .2s;
+}
+
+.gallery-dot:hover { background-color: var(--muted); }
+.gallery-dot.active { width: 16px; background: var(--accent); }
 
 /* 封面缩略图（已发 / 菜品库） */
 .card-head-row {
