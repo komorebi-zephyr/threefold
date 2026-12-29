@@ -1,22 +1,11 @@
 {
+  "mode": "single",
   "prefix": "2",
-  "dishEmoji": "🍗",
-  "dish": "蒜香鸡中翅",
-  "items": [
-    {
-      "name": "食材拼盘",
-      "img": "img/p002/src/ing1.jpg",
-      "pos": "50% 50%"
-    },
-    {
-      "name": "料汁",
-      "img": "img/p002/src/ing2.jpg",
-      "pos": "50% 50%"
-    }
-  ],
-  "seasoning": "蒜末 · 小米辣 · 盐焗鸡粉",
-  "note": "",
-  "dots": 5,
-  "dotOn": 1,
-  "portion": "蒜香 · 微辣"
+  "photo": "img/p002/src/ing-single.jpg",
+  "markers": [
+    { "name": "鸡中翅", "x": 50.42, "y": 18.54 },
+    { "name": "小米辣", "x": 20.97, "y": 73.89 },
+    { "name": "盐焗鸡粉", "x": 49.26, "y": 81.25 },
+    { "name": "蒜末", "x": 78.89, "y": 73.13 }
+  ]
 }
