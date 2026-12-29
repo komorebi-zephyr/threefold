@@ -413,7 +413,7 @@ button {
 /* 图集（待发卡片顶部）：一次只展示一张，左右滑动或点箭头/圆点切换 */
 .gallery-wrap {
   max-width: 340px;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
 }
 
 .gallery-stage {
