@@ -1,0 +1,12 @@
+{
+  "prefix": "3",
+  "steps": [
+    { "caption": "鸡块加沙姜碎", "img": "img/p004/src/st1.jpg", "pos": "50% 50%" },
+    { "caption": "撒入盐焗鸡粉", "img": "img/p004/src/st2.jpg", "pos": "50% 50%" },
+    { "caption": "淋上食用油", "img": "img/p004/src/st3.jpg", "pos": "50% 50%" },
+    { "caption": "下手抓拌均匀", "img": "img/p004/src/st4.jpg", "pos": "50% 50%" },
+    { "caption": "锅底铺上姜片", "img": "img/p004/src/st5.jpg", "pos": "50% 50%" },
+    { "caption": "鸡块铺平", "img": "img/p004/src/st6.jpg", "pos": "50% 50%" },
+    { "caption": "盖盖，上气后小火焗5分钟", "img": "img/p004/src/st7.jpg", "pos": "50% 50%" }
+  ]
+}
